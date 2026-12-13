@@ -2,10 +2,12 @@
 
 = Parametrization
 
-The FBDL provides the following three ways for description parametrization:
+The FBDL provides the following four ways for description parametrization:
 - constants,
+- if statements,
 - type definitions,
 - type extending.
+
 
 == Constant
 
@@ -70,6 +72,100 @@ const
 ]
 ]
 
+
+== If statement <if-statement>
+
+An if statement selects which entries to include in a description at compile time.
+It uses multiline syntax and may appear at the top level of a description or within a functionality body.
+Each branch header is followed by a newline and a body indented by one level.
+All branch headers in the same if statement shall have the same indentation.
+
+#block(breakable: false)[
+`if_statement ::=` \
+`  `*`if`*` expression newline functionality_body` \
+`  { `*`else if`*` expression newline functionality_body }` \
+`  [ `*`else`*` newline functionality_body ]`
+]
+
+The compiler shall parse every branch header and body and check their syntax and indentation.
+For these checks, a `declared_identifier` is recognized by its lexical form. Resolving it to a declaration is a semantic check.
+The entries in a branch of a top-level if statement shall be constant definitions, type definitions, instantiations, or nested if statements.
+This restriction applies recursively to branches of if statements nested directly in those bodies.
+The compiler shall report a syntax error if a property assignment appears as a top-level entry, whether directly in the description or in a branch of a top-level if statement.
+This rule applies even if the branch is not selected.
+
+Before evaluating an if statement, the compiler shall evaluate the nonconditional entries already present in the enclosing scope whose dependencies are available, regardless of their position in the source.
+Entries that depend on a declaration contributed by an if statement shall be evaluated after that declaration becomes available.
+
+Within a source file, the compiler shall evaluate if statements in the same scope in the order they appear.
+Across files in the same package, the compiler shall evaluate top-level if statements in the file analysis order defined in @package-system.
+When a selected body contributes if statements to that scope, the compiler shall evaluate them at the position of the enclosing if statement.
+
+The compiler shall evaluate the conditions in order, stopping at the first one that evaluates to `true` and selecting its body.
+The compiler shall resolve names and check types only in conditions it evaluates. Each evaluated condition shall have type `bool`.
+A condition that cannot be evaluated with the declarations available at that point shall cause a compiler error. For example, a condition that needs a declaration from its own body creates a circular dependency.
+If all conditions evaluate to `false`, the compiler shall select the `else` body when present.
+An if statement with no selected body contributes no entries.
+
+The compiler shall perform semantic checks and elaborate entries only in the selected body.
+These checks include resolving names, checking types, and evaluating and validating array lengths.
+The compiler shall treat the selected entries as if they appeared directly in place of the if statement, applying the usual rules for that position, including the scope rules.
+For example, an instantiation of an undefined type or an array with length zero is an error only if its branch is selected.
+
+An if statement does not introduce a new scope.
+The compiler shall report an error if a declaration contributed by the selected body redeclares an identifier in the scope containing the if statement or shadows a declaration visible there from an outer scope.
+This rule applies regardless of source order and includes declarations contributed by other selected branches.
+
+In the following example, the compiler shall report an error because the selected branch attempts to shadow the package constant `WIDTH` in the bus scope.
+
+#block(breakable: false)[
+#pad(left: 1em)[
+```fbd
+const WIDTH = 8
+main bus
+  const SIZE = WIDTH
+  if true
+    const WIDTH = 16
+  cfg config; width = SIZE
+```
+]
+]
+
+#block(breakable: false)[
+In the following example, the compiler evaluates `A` before the if statement. The condition evaluates to `true`, so the bus contains `cfg`.
+
+#pad(left: 1em)[
+```fbd
+main bus
+  if A
+    cfg config
+  const A = true
+```
+]
+]
+
+In the following example, the selected branch defines `SAMPLE_COUNT` in package scope.
+All three branches may use the same identifier because only the selected branch contributes a declaration.
+The main bus uses that constant as the length of the `samples` array.
+
+#block(breakable: false)[
+#pad(left: 1em)[
+```fbd
+const CAPTURE_MODE = 1
+if CAPTURE_MODE == 0
+  const SAMPLE_COUNT = 1
+else if CAPTURE_MODE == 1
+  const SAMPLE_COUNT = 16
+else
+  const SAMPLE_COUNT = 64
+
+main bus
+  samples [SAMPLE_COUNT]status
+```
+]
+]
+
+
 == Type definition
 
 The type definition allows for defining custom functionalities.
@@ -98,6 +194,7 @@ The former leads to shorter descriptions and helps to avoid duplication.
 `  [ array_marker ]` \
 `  declared_identifier | qualified identifier` \
 `  [ argument_list ]` \
+`  newline` \
 `  functionality_body`
 ]
 
@@ -128,23 +225,29 @@ type cfg_t(w = 10) config; width = w; reset-value = 1
 
 # Multi line type definition
 type blk_t(with_status = true, mask_count) block
-  S [with_status]status
+  if with_status
+    S status
   M [mask_count]mask
 
 main bus
+  reset = "Sync"
+
   type irq_t irq; clear = "On Read"
   i1 irq_t
   i2 irq_t
 
   c1 cfg_t
   c2 cfg_t(6)
-  c3 cfg_t(width = 8)
+  c3 cfg_t(w = 8)
 
-  blk1 blk_t(7)
+  blk1 blk_t(mask_count = 7)
   blk2 blk_t(with_status = false, mask_count = 11)
 ```
 ]
 ]
+
+The if statement adds `S` to `blk1`, where `with_status` defaults to `true`.
+In `blk2`, `with_status` is `false`, so the statement contributes no status functionality.
 
 == Type extending
 

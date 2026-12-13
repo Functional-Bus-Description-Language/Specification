@@ -138,10 +138,11 @@ type cfg2_t config
 
 == Keywords
 
-FBDL has following keywords: *`atomic`*, *`block`*, *`bus`*, *`clear`*, *`config`*, *`const`*, *`false`*, *`import`*, *`init-value`*, *`irq`*, *`mask`*, *`param`*, *`proc`*, *`range`*, *`reset`*, *`read-value`*, *`reset-value`*, *`return`*, *`static`*, *`stream`*, *`true`*, *`type`*, *`in-trigger`*, *`out-trigger`*.
+FBDL has following keywords: *`atomic`*, *`block`*, *`bus`*, *`clear`*, *`config`*, *`const`*, *`else`*, *`false`*, *`if`*, *`import`*, *`init-value`*, *`irq`*, *`mask`*, *`param`*, *`proc`*, *`range`*, *`reset`*, *`read-value`*, *`reset-value`*, *`return`*, *`static`*, *`stream`*, *`true`*, *`type`*, *`in-trigger`*, *`out-trigger`*.
 
-Keywords can be used as identifiers with one exception.
+Keywords can be used as identifiers subject to the following rules.
 Keywords denoting built-in types (functionalities) cannot be used as identifiers for custom types.
+The `if` and `else` are reserved for if statements at the start of a description entry, a functionality body entry, or a branch header. See @if-statement.
 
 == Literals
 
@@ -180,7 +181,7 @@ Keywords denoting built-in types (functionalities) cannot be used as identifiers
 
 `octal_literal ::= octal_base octal_digit { [ underscore ] octal_digit }`
 
-`decimal_literal ::= non_zero_decimal_digit { [ underscore ] decimal_digit }`
+`decimal_literal ::= zero_digit | non_zero_decimal_digit { [ underscore ] decimal_digit }`
 
 `hex_literal ::= hex_base hex_digit { [ underscore ] hex_digit }`
 

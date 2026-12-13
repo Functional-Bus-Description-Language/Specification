@@ -2,10 +2,11 @@
 
 = Scope and visibility
 
-== Import and package system
+== Import and package system <package-system>
 
 The FBDL has a concept of packages and allows importing packages into the file scope using the import statements.
 A package consists of files with `.fbd` extension placed in the same directory.
+The compiler shall analyze the files within each package in alphabetical order by filename.
 A package directory name must start with the `"fbd-"` prefix.
 A package should have at least one file and shall not be placed in more than a single directory.
 A package is uniquely identified by its path.

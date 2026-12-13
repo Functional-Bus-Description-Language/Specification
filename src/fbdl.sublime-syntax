@@ -8,7 +8,7 @@ contexts:
   main:
     - match: \b(blackbox|block|bus|config|group|irq|mask|param|proc|return|static|status|stream)\b
       scope: markup.bold
-    - match: \b(const|import|type)\b
+    - match: \b(const|else|if|import|type)\b
       scope: markup.bold
     - match: \b(access|add-enable|atomic|clear|delay|init-value|in-trigger|masters|range|read-value|reset-value|size|width)\b
       scope: markup.bold

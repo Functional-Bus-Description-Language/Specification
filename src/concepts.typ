@@ -16,11 +16,14 @@ By default, the bus named `"main"` is the entry point for the description used f
 A compiler is free to support a parameter for changing the name of the main bus.
 
 ```
-description ::=
+description ::= description_entry { description_entry }
+
+description_entry ::=
   import_statement |
   constant_definition |
   type_definition |
-  instantiation
+  instantiation |
+  if_statement
 ```
 
 == Properties <concepts-properties>
@@ -86,6 +89,7 @@ Examples of declarative properties include `access` or `in-trigger` properties.
 == Instantiation
 
 A functionality can be instantiated in a single line or in multiple lines.
+The body of a multiline instantiation may contain if statements as described in @if-statement.
 
 `instantiation ::= single_line_instantiation | multi_line_instantiation`
 
@@ -104,16 +108,24 @@ multi_line_instantiation ::=
   [ array_marker ]
   declared_identifier | qualified_identifier
   [ argument_list ]
+  newline
   functionality_body
 ```
 
 `array_marker ::= `*`[`*` expression ` *`]`*
 
+After any applicable implicit conversion, the array marker expression shall evaluate to an integer greater than zero.
+The compiler shall report an error for an invalid array length, including zero.
+For example, both `[0]` and `[false]` specify an invalid length because `false` converts to the integer `0`.
+
 ```
 functionality_body ::=
-  newline
   indent
-  { constant_definition | type_definition | property_assignments | instantiation }
+  { constant_definition |
+    type_definition |
+    property_assignments |
+    instantiation |
+    if_statement }
   dedent
 ```
 
