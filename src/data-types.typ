@@ -18,7 +18,7 @@ In case of a type mismatch that cannot be resolved, an error must be reported by
 
 Conversion from bool to integer in expressions is implicit.
 Conversion from integer to real in expressions is implicit.
-Conversion from integer to range can be implicit if the interger value is natural.
+Conversion from integer to range can be implicit if the integer value is natural.
 Conversion from real to integer can be implicit if there is no fractional part.
 If fractional part is present, then conversion from real to integer must be explicit and must be done by calling any function returning integer type, for example `ceil()`, `floor()`.
 
@@ -187,7 +187,7 @@ const I2 = B1 + B1
 
 The bool - integer conversion is asymmetric.
 Implicit conversion of a value of the integer type to a value of the bool type is forbidden.
-This is becuase values of the bool type are often used to count the number of elements or to arbitrarily enable/disable an element generation.
+This is because values of the bool type are often used to count the number of elements or to arbitrarily enable/disable an element generation.
 However, a value of the integer type appearing in a place where a value of the bool type is required is usually a sign of a mistake.
 To convert a value of the integer type to a value of the bool type the built-in  `bool()` function must be called.
 

@@ -22,4 +22,4 @@ If the read-value property is set, then the actual value of the status can be re
 The width property defines the bit width of the status.
 ]
 
-The code generated for the requester must provide a mean for reading the status.
+The code generated for the requester must provide a means for reading the status.

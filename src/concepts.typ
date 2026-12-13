@@ -142,7 +142,7 @@ err error_t(48); atomic = false
 ]
 ]
 
-The following code shows examples of multi line instantiations:
+The following code shows examples of multiline instantiations:
 
 #block(breakable:false)[
 #pad(left: 1em)[

@@ -93,10 +93,10 @@ The first declared identifier denotes the package, and the second one denotes th
 
 == Indent
 
-The indentation has semantics meaning in the FBDL.
+The indentation has semantic meaning in the FBDL.
 The indent sequence consists of two space characters (U+0020).
 It is hard to express the indent and dedent using BNF.
-Ident is the increase of the indentation level, and dedent is the decrease of the indentation level.
+Indent is the increase of the indentation level, and dedent is the decrease of the indentation level.
 In the following code the indent happens in the lines number 2, 5 and 7, and the dedent happens in the line number 4.
 What is more, double dedent happens at the EOF.
 The number of indents always equals the number of dedents in the syntactically and semantically correct file.
@@ -217,7 +217,7 @@ The meta characters have following meaning:
 
 `hex_or_meta ::= hex_digit | meta_character`
 
-There are three types of bit string literals: binary bit string literal, octal bit string literal and hex bit stirng literal.
+There are three types of bit string literals: binary bit string literal, octal bit string literal and hex bit string literal.
 
 ```
 bit_string_literal ::=

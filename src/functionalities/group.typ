@@ -1,7 +1,7 @@
 == Group <group>
 
 The group functionality represents a group of functionalities.
-It used to inform a compiler that particular functionalities might be accessed together, and their register location must meet additional constraints.
+It is used to inform a compiler that particular functionalities might be accessed together, and their register location must meet additional constraints.
 
 The group functionality has following properties:
 

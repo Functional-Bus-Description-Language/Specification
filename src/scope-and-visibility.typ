@@ -98,7 +98,7 @@ The below snippet presents a tree of an example working directory.
 ]
 ]
 
-In this case each FBDL compilant compiler must automatically discover following three packages:
+In this case each FBDL compliant compiler must automatically discover following three packages:
 - `i2c` - path `"./fbd/fbd-i2c"`,
 - `spi` - path `"./fbd/fbd-spi"`,
 - `timer` - path `"./externals/timer/fbd-timer"`.
@@ -131,7 +131,7 @@ main bus
 ]
 ]
 
-The `WIDTH` constant has package scope, and it is visible at the package level, in the `main` bus instantiation and in the `Blk` block instantiation.
+The `WIDTH` constant has package scope, and it is visible at the package level, in the `main` bus instantiation and in the `blk` block instantiation.
 It would also be visible in the `cfg_t` type definition.
 However, the `cfg_t` type has the parameter with the same name `WIDTH`.
 As a result, only the `WIDTH` parameter is visible within the type definition.

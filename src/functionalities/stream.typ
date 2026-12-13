@@ -10,7 +10,7 @@ The stream functionality is very similar to the proc functionality, but they are
 There are two main differences.
 The first one is that the stream must not contain both param and return.
 The second one is that the code for the stream, generated for the requester, shall take into account the fact that access to the stream is multiple and access to the proc is single.
-For example, lets consider the following bus description:
+For example, let's consider the following bus description:
 
 #block(breakable:false)[
 #pad(left: 1em)[

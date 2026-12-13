@@ -21,7 +21,7 @@ These adjustments cost money and time.
 Several formal and informal tools exist to address issues related to register management.
 However, they all share the same concept of describing registers at a very low level.
 That is, the user has to implicitly define the layout of the registers.
-For example, in the case of a register containing multiple statuses, its the user responsibility to specify the bit position for every status.
+For example, in the case of a register containing multiple statuses, it is the user's responsibility to specify the bit position for every status.
 
 The FBDL is different in this term.
 The user specifies the functionalities that must be provided by the data stored in the registers.
@@ -32,7 +32,7 @@ This, in turn, leads to shorter design iterations and fewer bugs.
 
 == Word usage
 
-The terms #quote[must], #quote[must not], #quote[required], #quote[shall], #quote[shall not], #quote[should], #quote[should not], #quote[recommended], #quote[may], and #quote[optional] in this document are to be interpreted as described in the IETF Best Practices Document 14, RFC 2119.1.
+The terms #quote[must], #quote[must not], #quote[required], #quote[shall], #quote[shall not], #quote[should], #quote[should not], #quote[recommended], #quote[may], and #quote[optional] in this document are to be interpreted as described in the IETF Best Practices Document 14, RFC 2119.
 
 == Syntactic description
 

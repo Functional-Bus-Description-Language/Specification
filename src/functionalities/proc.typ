@@ -43,4 +43,4 @@ The proc functionality has following properties:
 The delay property defines the time delay between parameters write end and returns read start.
 ]
 
-The code generated for the requester must provide a mean for calling the procedure.
+The code generated for the requester must provide a means for calling the procedure.

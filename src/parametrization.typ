@@ -181,7 +181,7 @@ The former leads to shorter descriptions and helps to avoid duplication.
 `  identifier` \
 `  [ parameter_list ]` \
 `  [ array_marker ]` \
-`  declared_identifier | qualified identifier` \
+`  declared_identifier | qualified_identifier` \
 `  [ argument_list ]` \
 `  semicolon_and_property_assignments | newline`
 ]
@@ -192,7 +192,7 @@ The former leads to shorter descriptions and helps to avoid duplication.
 `  identifier` \
 `  [ parameter_list ]` \
 `  [ array_marker ]` \
-`  declared_identifier | qualified identifier` \
+`  declared_identifier | qualified_identifier` \
 `  [ argument_list ]` \
 `  newline` \
 `  functionality_body`
@@ -223,7 +223,7 @@ The below snippet presents examples of type definitions.
 # Single line type definition
 type cfg_t(w = 10) config; width = w; reset-value = 1
 
-# Multi line type definition
+# Multiline type definition
 type blk_t(with_status = true, mask_count) block
   if with_status
     S status
