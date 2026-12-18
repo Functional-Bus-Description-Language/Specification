@@ -25,6 +25,10 @@ The irq functionality allows for automatic connection of the following interrupt
   #image("../images/irq-level-level.svg", width: 80%)
   #set align(left)
 
+The specification does not mandate whether combinational or sequential logic drives the output irq signal.
+The choice is left to the compiler implementation.
+The generated code may, for example, provide instantiation parameters or generics that allow the user to specify which type of logic must drive the output.
+
 The irq functionality has following properties:
 
 *`add-enable`*` bool (false) {definitive}`
@@ -58,7 +62,7 @@ If add-enable is false and enable-reset-value is set, then a compiler must repor
 If the enable-reset-value is set, but a bus or block containing the irq is not resettable (`reset = None`), then the compiler shall report an error.
 ]
 
-*`in-trigger`*` string (`_`"Level"`_`) {declarative}`
+#block(sticky: true)[*`in-trigger`*` string (`_`"Level"`_`) {declarative}`]
 #pad(left: 1em)[
 The `in-trigger` property declares the interrupt producer type of trigger.
 Valid values are _`"Edge"`_ and _`"Level"`_.
