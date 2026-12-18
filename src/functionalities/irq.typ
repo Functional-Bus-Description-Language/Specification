@@ -9,10 +9,13 @@ The irq functionality allows for automatic connection of the following interrupt
   #set align(center)
   #image("../images/irq-edge-edge.svg", width: 80%)
   #set align(left)
-+ edge producer and level sensitive consumer,
-  #set align(center)
-  #image("../images/irq-edge-level.svg", width: 80%)
-  #set align(left)
+  The edge-edge irq occupies no register unless `add-enable` property is set to `true`, in which case it occupies one enable bit.
+  For each rising edge detected on the input while the irq is enabled, the provider shall generate one output pulse lasting exactly one clock cycle, regardless of the input pulse width.
++ #block(width: 100%, breakable: false)[
+    edge producer and level sensitive consumer,
+    #set align(center)
+    #image("../images/irq-edge-level.svg", width: 80%)
+  ]
 + level producer and edge sensitive consumer,
   #set align(center)
   #image("../images/irq-level-edge.svg", width: 80%)
@@ -63,7 +66,7 @@ It is up to the user to make sure declared trigger is coherent with the actual p
 A mismatch may lead to incorrect behavior.
 ]
 
-*`out-trigger`*` string (`_`"Level"`_`) {declarative}`
+#block(sticky: true)[*`out-trigger`*` string (`_`"Level"`_`) {declarative}`]
 #pad(left: 1em)[
 The `out-trigger` property declares the interrupt consumer type of trigger.
 Valid values are _`"Edge"`_ and _`"Level"`_.
