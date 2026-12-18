@@ -20,6 +20,8 @@ The irq functionality allows for automatic connection of the following interrupt
   #set align(center)
   #image("../images/irq-level-edge.svg", width: 80%)
   #set align(left)
+  The level-edge irq occupies no register unless the `add-enable` property is set to `true`, in which case it occupies one enable bit.
+  For each input assertion detected while the irq is enabled, the provider shall generate one output pulse lasting exactly one clock cycle, regardless of how long the input remains active.
 + level producer and level sensitive consumer,
   #set align(center)
   #image("../images/irq-level-level.svg", width: 80%)
