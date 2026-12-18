@@ -1,7 +1,7 @@
 == Irq
 
 The irq functionality represents an interrupt handling.
-The irq functionality allows for automatic connection of the following interrupt producers (in-trigger) and consumers (out-trigger):
+The irq functionality allows for automatic connection of the following interrupt producers (`in-trigger`) and consumers (`out-trigger`):
 
 #set enum(numbering: "1)")
 
@@ -57,7 +57,7 @@ If the enable-reset-value is set, but a bus or block containing the irq is not r
 
 *`in-trigger`*` string (`_`"Level"`_`) {declarative}`
 #pad(left: 1em)[
-The in-trigger property declares the interrupt producer type of trigger.
+The `in-trigger` property declares the interrupt producer type of trigger.
 Valid values are _`"Edge"`_ and _`"Level"`_.
 It is up to the user to make sure declared trigger is coherent with the actual producer behavior.
 A mismatch may lead to incorrect behavior.
@@ -65,7 +65,7 @@ A mismatch may lead to incorrect behavior.
 
 *`out-trigger`*` string (`_`"Level"`_`) {declarative}`
 #pad(left: 1em)[
-The out-trigger property declares the interrupt consumer type of trigger.
+The `out-trigger` property declares the interrupt consumer type of trigger.
 Valid values are _`"Edge"`_ and _`"Level"`_.
 It is up to the user to make sure declared trigger is coherent with the actual consumer requirement.
 A mismatch may lead to incorrect behavior.

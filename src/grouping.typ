@@ -284,7 +284,7 @@ The below snippet presents a possible arrangement of elements for the example bu
 
 The irq group is used for interrupt grouping.
 Grouped irqs have a common interrupt consumer signal.
-Irqs belonging to the same group might have different values of the producer trigger (in-trigger property), but all of them must have the same value for the consumer trigger (out-trigger property).
+Irqs belonging to the same group might have different values of the producer trigger (`in-trigger` property), but all of them must have the same value for the consumer trigger (`out-trigger` property).
 In the case of level-triggered interrupt consumer the information on the interrupt source can be read from the interrupt group flag register.
 
 #block(breakable: false)[
