@@ -7,7 +7,7 @@ This is achieved using the group functionality described in @group.
 The following functionalities can be grouped:
 - config,
 - group,
-- irq,
+- irq with a level-sensitive consumer,
 - mask,
 - param,
 - return,
@@ -282,10 +282,11 @@ The below snippet presents a possible arrangement of elements for the example bu
 
 == Irq group
 
-The irq group is used for interrupt grouping.
-Grouped irqs have a common interrupt consumer signal.
-Irqs belonging to the same group might have different values of the producer trigger (`in-trigger` property), but all of them must have the same value for the consumer trigger (`out-trigger` property).
-In the case of level-triggered interrupt consumer the information on the interrupt source can be read from the interrupt group flag register.
+Grouped irqs share a common interrupt consumer signal.
+Only irqs with `out-trigger` set to `"Level"` may be grouped.
+If a group contains an irq with `out-trigger` set to `"Edge"`, the compiler shall report an error.
+The irqs in a group may have different `in-trigger` values.
+The requester can identify the interrupt sources by reading the interrupt group flag register.
 
 #block(breakable: false)[
 

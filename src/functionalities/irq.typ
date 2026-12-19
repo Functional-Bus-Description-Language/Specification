@@ -3,7 +3,7 @@
 The irq functionality represents an interrupt handling.
 The irq functionality allows for automatic connection of the following interrupt producers (`in-trigger`) and consumers (`out-trigger`):
 
-#set enum(numbering: "1)")
+#set enum(numbering: "1)", spacing: 1.5em)
 
 + edge producer and edge sensitive consumer,
   #set align(center)
@@ -22,10 +22,16 @@ The irq functionality allows for automatic connection of the following interrupt
   #set align(left)
   The level-edge irq occupies no register unless the `add-enable` property is set to `true`, in which case it occupies one enable bit.
   For each input assertion detected while the irq is enabled, the provider shall generate one output pulse lasting exactly one clock cycle, regardless of how long the input remains active.
+
+  The provider shall use the output irq pulse as the auto-clear signal for the producer's interrupt flag.
 + level producer and level sensitive consumer,
   #set align(center)
   #image("../images/irq-level-level.svg", width: 80%)
   #set align(left)
+
+Edge-edge and level-edge irqs shall not be grouped.
+If multiple irqs trigger in the same clock cycle, their pulses on a shared output can produce a single rising edge, causing the consumer to miss interrupts.
+If such behavior is desired, the user must implement this manually.
 
 The specification does not mandate whether combinational or sequential logic drives the output irq signal.
 The choice is left to the compiler implementation.
@@ -49,7 +55,7 @@ The _`"Explicit"`_ clear requires compiler to generate a means that must be expl
 The _`"On Read"`_ clear requires the provider to clear the interrupt flag on each interrupt flag read.
 ]
 
-*`enable-init-value`*` bit string (uninitialized) {definitive}`
+#block(sticky: true)[*`enable-init-value`*` bit string (uninitialized) {definitive}`]
 #pad(left: 1em)[
 The enable-init-value property defines the initial value of the enable bit in the interrupt enable register.
 The value must not exceed one bit.
