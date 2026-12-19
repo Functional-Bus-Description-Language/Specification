@@ -44,6 +44,21 @@ Some of them are formally defined because they are helpful when discussing, for 
 ]
 
 #block(breakable:false)[
+/ edge irq:
+  An irq with `out-trigger` set to `"Edge"`, regardless of `in-trigger`.
+]
+
+#block(breakable:false)[
+/ edge-edge irq:
+  An irq with both `in-trigger` and `out-trigger` set to `"Edge"`.
+]
+
+#block(breakable:false)[
+/ edge-level irq:
+  An irq with `in-trigger` set to `"Edge"` and `out-trigger` set to `"Level"`.
+]
+
+#block(breakable:false)[
 / exit register:
   The proc register with the associated exit pulse signal.
   When the exit register is read, the exit pulse is generated.
@@ -82,6 +97,21 @@ Some of them are formally defined because they are helpful when discussing, for 
 / information:
   The metadata on the functionality data.
   The metadata describes where the data is located, for example bit masks and register addresses, and how to access the data.
+]
+
+#block(breakable:false)[
+/ level irq:
+  An irq with `out-trigger` set to `"Level"`, regardless of `in-trigger`.
+]
+
+#block(breakable:false)[
+/ level-edge irq:
+  An irq with `in-trigger` set to `"Level"` and `out-trigger` set to `"Edge"`.
+]
+
+#block(breakable:false)[
+/ level-level irq:
+  An irq with both `in-trigger` and `out-trigger` set to `"Level"`.
 ]
 
 #block(breakable:false)[
