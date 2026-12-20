@@ -11,7 +11,7 @@ The range property defines the range of valid values.
 The range property on param behaves exactly the same as the range property on config.
 ]
 
-*`width`*` integer (bus width) {definitive}`
+*`width`*` integer [> 0] (bus width) {definitive}`
 #pad(left: 1em)[
 The width property defines the bit width of the param.
 ]

@@ -33,7 +33,7 @@ The reset-value property defines the value of the mask after the reset.
 If the reset-value is set, but a bus or block containing the mask is not resettable (`reset = None`), then the compiler shall report an error.
 ]
 
-*`width`*` integer (bus width) {definitive}`
+*`width`*` integer [> 0] (bus width) {definitive}`
 #pad(left: 1em)[
 The width property defines the bit width of the mask.
 ]

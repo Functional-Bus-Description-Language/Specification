@@ -36,6 +36,9 @@ If the default value is `bus width`, then the default value equals the actual va
 If the default value is `uninitialized`, then it shall be represented as the uninitialized meta value at the provider side.
 If the target language for the provider code does not have a concept of uninitialized value, then values such as 0, `Null`, `None`, `nil` etc. shall be used.
 
+After any applicable implicit conversion, the value of the `width` property shall be an integer greater than zero.
+The compiler shall report an error if the value is zero or negative.
+
 Each property either defines or declares functionality feature or behavior.
 Definitive properties specify the desired behavior of the automatically generated code.
 They specify elements directly managed by the FBDL.

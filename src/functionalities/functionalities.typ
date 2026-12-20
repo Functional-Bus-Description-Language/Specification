@@ -23,11 +23,14 @@ There are following 13 functionalities:
 Sections of this chapter describe all available functionalities.
 Functionality properties are defined in the following notation.
 
-*`property-name`*` expected value type (default value) {kind}`
+*`property-name`*` type [constraint] (default value) {kind}`
 
 Due to implicit data type conversion rules, some properties accept more than one data type.
 For example, the range property expects a value of the range data type.
 However, as there is a rule for implicit conversion from the integer type to the range type, the `"range = 5"` assignment is also valid.
+
+An optional value constraint in square brackets immediately follows the type.
+For example, `[> 0]` requires the value to be greater than zero after any applicable implicit conversion.
 
 The property kind indicates whether the property is a definitive or a declarative property as described in @concepts-properties.
 

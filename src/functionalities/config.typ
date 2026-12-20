@@ -45,7 +45,7 @@ The reset-value property defines the value of the config after the reset.
 If the reset-value is set, but a bus or block containing the config is not resettable (`reset = None`), then the compiler shall report an error.
 ]
 
-*`width`*` integer (bus width) {definitive}`
+*`width`*` integer [> 0] (bus width) {definitive}`
 #pad(left: 1em)[
 The width property defines the bit width of the config.
 The width property shall not be explicitly set if the range property is already set.

@@ -34,7 +34,7 @@ By default the bus has no reset.
 Valid values of the reset property are _`"Sync"`_ for synchronous reset and _`"Async"`_ for asynchronous reset.
 ]
 
-*`width`*` integer (32) {definitive | declarative}`
+*`width`*` integer [> 0] (32) {definitive | declarative}`
 #pad(left: 1em)[
 The width property defines the bus data width.
 Whether the width property is definitive or declarative depends on the compiler, more precisely on the compiler back-end.

@@ -17,7 +17,7 @@ The read-value property defines the value that must be returned by the provider 
 If the read-value property is set, then the actual value of the status can be read only once.
 ]
 
-*`width`*` integer (bus width) {definitive}`
+*`width`*` integer [> 0] (bus width) {definitive}`
 #pad(left: 1em)[
 The width property defines the bit width of the status.
 ]
