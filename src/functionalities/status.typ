@@ -11,12 +11,6 @@ If atomic is true, then the provider must guarantee that any change of the statu
 This is especially important when a status spans more than single register, as in case of single register read the change is always atomic.
 ]
 
-*`read-value`*` bit string (None) {definitive}`
-#pad(left: 1em)[
-The read-value property defines the value that must be returned by the provider on the status read after the first read.
-If the read-value property is set, then the actual value of the status can be read only once.
-]
-
 *`width`*` integer [> 0] (bus width) {definitive}`
 #pad(left: 1em)[
 The width property defines the bit width of the status.

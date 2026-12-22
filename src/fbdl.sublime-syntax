@@ -10,7 +10,7 @@ contexts:
       scope: markup.bold
     - match: \b(const|else|if|import|type)\b
       scope: markup.bold
-    - match: \b(access|add-enable|atomic|clear|delay|init-value|in-trigger|masters|range|read-value|reset-value|size|width)\b
+    - match: \b(access|add-enable|atomic|clear|delay|init-value|in-trigger|masters|range|reset-value|size|width)\b
       scope: markup.bold
     - match: \#.*$
       scope: comment

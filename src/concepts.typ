@@ -79,7 +79,6 @@ Examples of declarative properties include `access` or `in-trigger` properties.
 *`out-trigger`*` | `
 *`range`*` | `
 *`read-latency`*` | `
-*`read-value`*` | `
 *`reset`*` | `
 #linebreak()
 #h(1em)

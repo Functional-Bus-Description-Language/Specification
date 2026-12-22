@@ -2,7 +2,10 @@
 
 The mask functionality represents a bit mask.
 The mask is data that is automatically read by the provider from its registers.
-By default, a mask can be written and read by the requester. The mask is very similar to the config.
+The requester can write and read the mask.
+When the requester reads the mask, the provider must return its current value.
+
+The mask is very similar to the config.
 The difference is that the config is value-oriented, whereas the mask is bit-oriented.
 From the provider’s perspective the mask and the config are the same.
 From the requester’s perspective the code generated for interacting with the mask and the config is different.
@@ -19,12 +22,6 @@ This is especially important when the mask spans more than single register, as i
 *`init-value`*` bit string (uninitialized) {definitive}`
 #pad(left: 1em)[
 The init-value property defines the initial value of the mask.
-]
-
-*`read-value`*` bit string (None) {definitive}`
-#pad(left: 1em)[
-The read-value property defines the value returned by the provider on the mask read.
-If the read-value is not set, then the provider must return the actual value of the mask.
 ]
 
 *`reset-value`*` bit string (None) {definitive}`

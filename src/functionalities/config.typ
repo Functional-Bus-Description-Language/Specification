@@ -4,7 +4,8 @@ The config functionality represents configuration data.
 The configuration data is data that is automatically read by the provider from its registers.
 As the config is automatically read by the provider, there is no need for an
 additional signal associated with the config, indicating the config write by the requester.
-By default, a config can be written and read by the requester.
+The requester can write and read the config.
+When the requester reads the config, the provider must return its current value.
 
 The config functionality has following properties:
 
@@ -31,12 +32,6 @@ The range property shall not be explicitly set if the width property is already 
 If the range property is not set, then the actual range implies from the width property.
 The code generated for the provider is not required to check or report if the value provided for the config write is within the valid range.
 The recommended way is to implement compiler parameter allowing enabling/disabling range check generation. 
-]
-
-*`read-value`*` bit string (uninitialized) {definitive}`
-#pad(left: 1em)[
-The read-value property defines the value returned by the provider on the config read.
-If the read-value is not set, then the provider must return the actual value of the config.
 ]
 
 *`reset-value`*` bit string (uninitialized) {definitive}`
