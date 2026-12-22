@@ -8,8 +8,8 @@ The block functionality has following properties:
 
 *`align`*` integer (inherited from bus align) {definitive}`
 #pad(left: 1em)[
-The align property defines the alignment of the block's address space.
-The default value is inherited from the bus align property value.
+The `align` property specifies the alignment of the block's base address in bus words.
+By default, the block inherits the bus `align` value.
 ]
 
 *`masters`*` integer (1) {definitive}`

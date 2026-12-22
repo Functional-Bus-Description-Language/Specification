@@ -14,7 +14,8 @@ Valid values of the access property are: _`"Read Write"`_, _`"Read Only"`_, and 
 
 *`size`*` integer (obligatory) [definitive]`
 #pad(left: 1em)[
-The size property defines size of the blackbox in the number of words with width equal to the width property value of the block in which blackbox is defined.
+The `size` property specifies the number of bus words occupied by the blackbox in the address space.
+For example, on a 32-bit bus, `size = 16` reserves 64 bytes.
 ]
 
 The code generated for the requester must provide means for single read/write and block read/write transactions.

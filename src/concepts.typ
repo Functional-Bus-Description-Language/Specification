@@ -165,6 +165,9 @@ The FBDL specification does not impose any addressing mode, for example, byte or
 There is also no property allowing to switch between different addressing modes.
 The handling of the addressing mode is left to the particular compiler implementation.
 
+The `align` and `size` properties are expressed in bus words regardless of the addressing mode.
+The bus `width` property specifies the number of bits in one bus word.
+
 Depending on the use case and target bus, at least a few approaches are possible.
 + Suppose the compiler has a monolithic structure (no distinction between the compiler front-end and back-end).
   In that case, it is best to use the addressing mode required or preferred by the target bus (for example, byte addressing for AXI or word addressing for Wishbone).
