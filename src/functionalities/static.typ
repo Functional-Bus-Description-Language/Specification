@@ -9,12 +9,6 @@ The static functionality has following properties:
 The init-value property defines the initial value of the static.
 ]
 
-*`reset-value`*` bit string (None) {definitive}`
-#pad(left: 1em)[
-The reset-value property defines the value of the static after the reset.
-If the reset-value is set, but a bus or block containing the static is not resettable (`reset = None`), then the compiler shall report an error.
-]
-
 *`width`*` integer [> 0] (bus width) {definitive}`
 #pad(left: 1em)[
 The width property defines the bit width of the static.
